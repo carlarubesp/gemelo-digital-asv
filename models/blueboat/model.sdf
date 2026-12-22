@@ -3,6 +3,19 @@
   <model name="blueboat_simplificado">
     <static>true</static>
     <link name="base">
+      <inertial>
+        <pose>0 0 0.188 0 0 0</pose>
+        <mass>16.23</mass>
+        <inertia>
+          <ixx>1.348</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.123</iyy>
+          <iyz>0</iyz>
+          <izz>3.089</izz>
+        </inertia>
+      </inertial>
+
       <visual name="visual">
         <pose>-0.4628 0.5976 0 1.5708 0 0</pose>
         <geometry>
