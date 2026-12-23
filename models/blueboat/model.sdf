@@ -25,6 +25,24 @@
           </mesh>
         </geometry>
       </visual>
+
+      <collision name="casco_derecha">
+        <pose>0 -0.37375 0.188 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.195 0.1775 0.376</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <collision name="casco_izquierda">
+        <pose>0 0.37375 0.188 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.195 0.1775 0.376</size>
+          </box>
+        </geometry>
+      </collision>
     </link>
   </model>
 </sdf>
