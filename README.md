@@ -4,9 +4,9 @@
 
 TFG sobre un gemelo digital del ASV [BlueBoat](https://bluerobotics.com/store/boat/blueboat/blueboat/). El objetivo principal es identificar basura y manchas de gasolina en entornos hidrológicos.
 
-<p align="center">
+<div align="center">
   <img src="images/blueboat.png" alt="Modelo 3D del BlueBoat" width="450">
-</p>
+</div>
 
 ## Descripción
 Un [gemelo digital](https://www.ibm.com/es-es/think/topics/digital-twin) es una simulación de un objeto real que usa datos para reflejar su comportamiento, su rendimiento y sus condiciones. El objetivo es que se parezca lo máximo posible al original.
