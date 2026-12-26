@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
 <sdf version="1.9">
   <model name="blueboat_simplificado">
-    <static>true</static>
     <link name="base">
       <inertial>
         <pose>0 0 0.188 0 0 0</pose>
@@ -44,5 +43,37 @@
         </geometry>
       </collision>
     </link>
+
+    <plugin
+      filename="libSurface.so"
+      name="vrx::Surface">
+      <link_name>base</link_name>
+      <hull_length>1.195</hull_length>
+      <hull_radius>0.085</hull_radius>
+      <fluid_level>0</fluid_level>
+      <points>
+        <point>0.4 0.37 0.158</point>
+        <point>-0.4 0.37 0.158</point>
+      </points>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <plugin
+      filename="libSurface.so"
+      name="vrx::Surface">
+      <link_name>base</link_name>
+      <hull_length>1.195</hull_length>
+      <hull_radius>0.085</hull_radius>
+      <fluid_level>0</fluid_level>
+      <points>
+        <point>0.4 -0.37 0.158</point>
+        <point>-0.4 -0.37 0.158</point>
+      </points>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
   </model>
 </sdf>
