@@ -44,6 +44,74 @@
       </collision>
     </link>
 
+    <link name="left_prop_link">
+      <pose>-0.510 0.290 0.1 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 1.5708 0.0 -1.5708</pose>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.00010562499999999999</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00010562499999999999</iyy>
+          <iyz>0</iyz>
+          <izz>0.00015125000000000002</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <link name="right_prop_link">
+      <pose>-0.510 -0.290 0.1 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 1.5708 0.0 -1.5708</pose>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.00010562499999999999</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00010562499999999999</iyy>
+          <iyz>0</iyz>
+          <izz>0.00015125000000000002</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <!-- Left joint housing-propeller -->
+    <joint name="left_engine_propeller_joint" type="revolute">
+      <pose>0 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <effort>100</effort>
+          <velocity>100</velocity>
+        </limit>
+        <dynamics>
+          <friction>0.05</friction>
+          <damping>0.05</damping>
+        </dynamics>
+      </axis>
+      <parent>base</parent>
+      <child>left_prop_link</child>
+    </joint>
+
+    <!-- Right joint housing-propeller -->
+    <joint name="right_engine_propeller_joint" type="revolute">
+      <pose>0 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <effort>100</effort>
+          <velocity>100</velocity>
+        </limit>
+        <dynamics>
+          <friction>0.05</friction>
+          <damping>0.05</damping>
+        </dynamics>
+      </axis>
+      <parent>base</parent>
+      <child>right_prop_link</child>
+    </joint>
+
     <plugin
       filename="libSurface.so"
       name="vrx::Surface">
@@ -96,6 +164,26 @@
       <mQQ>35.0</mQQ>
       <nR>32.0</nR>
       <nRR>32.0</nRR>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-thruster-system"
+      name="gz::sim::systems::Thruster">
+      <joint_name>left_engine_propeller_joint</joint_name>
+      <thrust_coefficient>0.0001</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.112</propeller_diameter>
+      <velocity_control>true</velocity_control>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-thruster-system"
+      name="gz::sim::systems::Thruster">
+      <joint_name>right_engine_propeller_joint</joint_name>
+      <thrust_coefficient>0.0001</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.112</propeller_diameter>
+      <velocity_control>true</velocity_control>
     </plugin>
   </model>
 </sdf>
